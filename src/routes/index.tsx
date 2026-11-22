@@ -5,6 +5,7 @@ import camera from "@/assets/fold-camera.jpg";
 import multitask from "@/assets/fold-multitask.jpg";
 import durable from "@/assets/fold-durable.jpg";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
+import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,7 +38,7 @@ function Index() {
       <SiteHeader />
 
       <section className="relative overflow-hidden">
-        <img src={hero} alt="Galaxy Z Fold Aura in Champagne Gold, half unfolded" width={1920} height={1088} className="h-[88vh] w-full object-cover" />
+        <img src={hero} alt="Galaxy Z Fold Aura in Champagne Gold, half unfolded" width={1920} height={1088} className="hero-zoom h-[88vh] w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent" />
         <div className="absolute inset-0 mx-auto flex max-w-7xl flex-col justify-center px-6">
           <div className="fade-up max-w-xl">
@@ -55,25 +56,29 @@ function Index() {
 
       <section className="border-y border-border bg-card">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-10 md:grid-cols-4">
-          {stats.map(([v, l]) => (
-            <div key={l} className="text-center">
+          {stats.map(([v, l], i) => (
+            <Reveal key={l} delay={i * 120} className="text-center">
               <p className="font-display text-3xl font-bold text-gold-gradient md:text-4xl">{v}</p>
               <p className="mt-1 text-sm text-muted-foreground">{l}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section id="features" className="mx-auto max-w-7xl space-y-24 px-6 py-24">
         {features.map((f, i) => (
-          <div key={f.title} className={`grid items-center gap-12 md:grid-cols-2 ${i % 2 ? "md:[&>img]:order-2" : ""}`}>
-            <img src={f.img} alt={f.title} loading="lazy" width={1280} height={960} className="rounded-xl" />
-            <div>
-              <p className="text-sm uppercase tracking-[0.3em] text-gold">{f.tag}</p>
-              <h2 className="mt-3 text-4xl font-bold">{f.title}</h2>
-              <p className="mt-4 text-lg text-muted-foreground">{f.body}</p>
+          <Reveal key={f.title}>
+            <div className={`grid items-center gap-12 md:grid-cols-2 ${i % 2 ? "md:[&>div:first-child]:order-2" : ""}`}>
+              <div className="overflow-hidden rounded-xl">
+                <img src={f.img} alt={f.title} loading="lazy" width={1280} height={960} className="img-zoom-hover w-full" />
+              </div>
+              <div>
+                <p className="text-sm uppercase tracking-[0.3em] text-gold">{f.tag}</p>
+                <h2 className="mt-3 text-4xl font-bold">{f.title}</h2>
+                <p className="mt-4 text-lg text-muted-foreground">{f.body}</p>
+              </div>
             </div>
-          </div>
+          </Reveal>
         ))}
       </section>
 
@@ -81,6 +86,7 @@ function Index() {
         <img src={camera} alt="Triple camera module close-up" loading="lazy" width={1280} height={960} className="h-[80vh] w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-6 pb-16">
+          <Reveal>
           <p className="text-sm uppercase tracking-[0.3em] text-gold">ProVisual Camera</p>
           <h2 className="mt-3 max-w-2xl text-4xl font-bold md:text-5xl">200MP. 100x Space Zoom. Nights that look like day.</h2>
           <div className="mt-8 grid max-w-2xl grid-cols-3 gap-4 text-sm">
@@ -88,6 +94,7 @@ function Index() {
               <div key={b} className="rounded-lg border border-border bg-card/70 p-4 backdrop-blur"><p className="font-display text-2xl font-bold">{a}</p><p className="text-muted-foreground">{b}</p></div>
             ))}
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -98,21 +105,25 @@ function Index() {
             ["“The crease is practically invisible. This is the foldable that finally feels finished.”", "Tech Review India"],
             ["“Thin enough to forget it's a foldable — until you open it.”", "Gadget Weekly"],
             ["“Galaxy AI on an 8-inch screen changes how I work on the go.”", "Priya S., early user"],
-          ].map(([q, a]) => (
-            <figure key={a} className="rounded-xl border border-border bg-card p-8">
-              <blockquote className="text-lg">{q}</blockquote>
-              <figcaption className="mt-4 text-sm text-gold">— {a}</figcaption>
-            </figure>
+          ].map(([q, a], i) => (
+            <Reveal key={a} delay={i * 150}>
+              <figure className="h-full rounded-xl border border-border bg-card p-8 transition-transform duration-500 hover:-translate-y-2">
+                <blockquote className="text-lg">{q}</blockquote>
+                <figcaption className="mt-4 text-sm text-gold">— {a}</figcaption>
+              </figure>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="mx-auto mb-24 max-w-7xl px-6">
+        <Reveal>
         <div className="rounded-2xl bg-card p-12 text-center">
           <h2 className="text-4xl font-bold">Ready to <span className="text-gold-gradient">unfold</span>?</h2>
           <p className="mt-4 text-muted-foreground">Pre-order today and get up to ₹15,000 trade-in bonus.</p>
           <Link to="/product" className="btn-pill mt-8 bg-primary text-primary-foreground hover:bg-accent">Choose your Fold</Link>
         </div>
+        </Reveal>
       </section>
 
       <SiteFooter />
