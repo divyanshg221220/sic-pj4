@@ -5,6 +5,7 @@ import thin from "@/assets/fold-thin.jpg";
 import camera from "@/assets/fold-camera.jpg";
 import durable from "@/assets/fold-durable.jpg";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
+import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/product")({
   head: () => ({
@@ -45,16 +46,19 @@ function Product() {
     <div className="min-h-screen">
       <SiteHeader />
       <section className="mx-auto grid max-w-7xl gap-12 px-6 py-12 md:grid-cols-2">
+        <Reveal>
         <div>
-          <img src={images[img]} alt="Galaxy Z Fold Aura" width={1280} height={960} className="aspect-[4/3] w-full rounded-xl object-cover" />
+          <img src={images[img]} alt="Galaxy Z Fold Aura" width={1280} height={960} className="aspect-[4/3] w-full rounded-xl object-cover transition-opacity duration-500" />
           <div className="mt-4 grid grid-cols-4 gap-3">
             {images.map((src, i) => (
-              <button key={i} onClick={() => setImg(i)} className={`overflow-hidden rounded-lg border-2 ${i === img ? "border-gold" : "border-transparent"}`}>
+              <button key={i} onClick={() => setImg(i)} className={`overflow-hidden rounded-lg border-2 transition-transform duration-300 hover:scale-105 ${i === img ? "border-gold" : "border-transparent"}`}>
                 <img src={src} alt="" loading="lazy" className="aspect-square w-full object-cover" />
               </button>
             ))}
           </div>
         </div>
+        </Reveal>
+        <Reveal delay={150}>
         <div>
           <p className="text-sm uppercase tracking-[0.3em] text-gold">Pre-order</p>
           <h1 className="mt-2 text-4xl font-bold">Galaxy Z Fold Aura</h1>
@@ -90,9 +94,11 @@ function Product() {
             </ul>
           </div>
         </div>
+        </Reveal>
       </section>
 
       <section className="mx-auto max-w-7xl px-6 pb-24">
+        <Reveal>
         <h2 className="text-3xl font-bold">Specifications</h2>
         <dl className="mt-6 divide-y divide-border rounded-xl border border-border">
           {specs.map(([k, v]) => (
@@ -101,6 +107,7 @@ function Product() {
             </div>
           ))}
         </dl>
+        </Reveal>
       </section>
       <SiteFooter />
     </div>
